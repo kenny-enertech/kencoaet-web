@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KENCOA ENERTECH | Powering UAM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Pretendard', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                DEFAULT: '#0066cc', 
+                light: '#3399ff',
+                dark: '#004d99',
+              }
+            },
+            animation: {
+              'page-entry': 'page-entry 0.8s cubic-bezier(0.2, 0, 0.2, 1) forwards',
+              'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.2, 0, 0.2, 1) forwards',
+              'float': 'float 4s ease-in-out infinite',
+            },
+            keyframes: {
+              'page-entry': {
+                '0%': { opacity: '0', transform: 'scale(1.03)', filter: 'blur(8px)' },
+                '100%': { opacity: '1', transform: 'scale(1)', filter: 'blur(0)' },
+              },
+              'fade-in-up': {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+      body {
+        /* font-family: 'Inter', sans-serif; */
+        font-family: 'Pretendard', sans-serif;
+
+        scroll-behavior: auto;
+        background-color: black;
+      }
+      .glass-morphism {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .text-shadow {
+        text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      }
+
+      .logo-brand {
+        filter: brightness(0) invert(1);
+        transition: filter 0.3s ease, transform 0.3s ease;
+      }
+      
+      .logo-brand:hover {
+        filter: brightness(1.2) contrast(1.1);
+      }
+
+      .animate-page-entry {
+        animation: page-entry 0.8s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+      }
+
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+
+      @keyframes scale-in-center {
+        0% { transform: scale(0.9); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .scale-in-center {
+        animation: scale-in-center 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-black text-white selection:bg-brand selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
